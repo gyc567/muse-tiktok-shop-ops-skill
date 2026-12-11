@@ -7,6 +7,9 @@ Images: tutorial webp files (1152x2048 portrait) are center-cropped with PIL
 to the right-side frame aspect and saved as JPG in presentation/assets/;
 never stretched. Only the slide-number footer is smaller (14pt).
 
+Source images live outside the repo. Point MUSE_DECK_SRC_IMG_DIR at them to
+re-crop; if they are absent the committed assets/*.jpg are reused as-is.
+
 Usage:  python3 presentation/build_deck.py
 Output: presentation/muse-tiktok-shop-ops.pptx
 """
@@ -23,7 +26,11 @@ from pptx.util import Inches, Pt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC_IMG_DIR = "/home/hatch/workspace/tk-ecommerce-muse-tutorial/images"
+# 源图（webp）目录：优先用环境变量，否则用生成 assets/ 时的默认路径。
+# 两者都不存在时，convert_images 会复用已提交的 assets/*.jpg（已按正确比例裁好）。
+SRC_IMG_DIR = os.environ.get(
+    "MUSE_DECK_SRC_IMG_DIR", "/home/hatch/workspace/tk-ecommerce-muse-tutorial/images"
+)
 ASSETS = os.path.join(HERE, "assets")
 OUT = os.path.join(HERE, "muse-tiktok-shop-ops.pptx")
 
@@ -47,7 +54,11 @@ BODY_W_IMG = 8.35  # body width when an image sits on the right
 
 
 def convert_images():
-    """Center-crop tutorial webp images to the frame aspect; cover keeps native aspect."""
+    """Center-crop tutorial webp images to the frame aspect; cover keeps native aspect.
+
+    源图缺失时（默认路径属于另一台机器），复用已提交的 assets/*.jpg，
+    这些 jpg 就是同一批 webp 按同样比例裁切后的产物。
+    """
     os.makedirs(ASSETS, exist_ok=True)
     jobs = [
         ("cover-pro.webp", "cover.jpg", None),          # native aspect (0.5625)
@@ -58,6 +69,14 @@ def convert_images():
     for src_name, dst_name, aspect in jobs:
         src = os.path.join(SRC_IMG_DIR, src_name)
         dst = os.path.join(ASSETS, dst_name)
+        if not os.path.exists(src):
+            if not os.path.exists(dst):
+                raise SystemExit(
+                    f"缺少源图 {src}，且没有可复用的 {dst}。\n"
+                    f"请把教程 webp 放到该目录，或用 MUSE_DECK_SRC_IMG_DIR 指定源图目录。"
+                )
+            print(f"image: 源图缺失，复用已提交的 assets/{dst_name}")
+            continue
         img = Image.open(src).convert("RGB")
         if aspect is not None:
             w, h = img.size
