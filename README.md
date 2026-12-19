@@ -5,7 +5,7 @@
 
 本项目基于一篇已验证的教程（见 `../tk-ecommerce-muse-tutorial/draft.md`），
 把教程里的 7 步流程 SOP 化，并配上 6 个能直接跑的 Python 脚本和一份 18 页讲解 PPT。
-所有事实与数字均来自教程原文与官方教程，来源见文末；
+主教程的事实与数字来自教程原文与官方教程，来源见文末；
 凡是“我的加法 / my framework”（7 天闭环、30 天验证、90 天判断、预算三档），
 文中都已明确标注。
 
@@ -16,6 +16,13 @@
 - **SOP**：`SOP.md`，每一步都有目的、输入、具体动作、输出物、验收标准、常见坑。
 - **可跑的工作流**：`scripts/`，6 个纯标准库 Python 脚本，不用装任何依赖，不用 API Key。
 - **Muse Skill**：`SKILL.md`，把整套流程装进 Muse 可用的 skill 格式。
+
+## 船长电商 · AI 赋能跨境电商
+
+- [离线课件](knowledge/captain/course.html)：下载后用浏览器打开，单文件包含 158 页原图和 12 篇笔记。支持搜索、页码跳转、左右键翻页、点击放大。第 118 页已转正；截图小字和数字以原图为准。
+- [运营知识库](knowledge/captain/README.md)：按经营问题查找方法、示例和验收条件。每篇区分课件观察与项目做法，可按页码回看原页。后续修订以 Markdown 为准，HTML 内的笔记是转换时的快照。
+
+来源：船长电商 / Chris《AI 赋能跨境电商》（用户提供的 PDF，标题日期 2026-12-11）。课件案例和报价不作为经营承诺或平台规则。原课件含第三方内容及联系方式，公开分发 PDF 或内嵌原图的 HTML 前请确认授权。
 
 ## 安装
 
@@ -78,6 +85,7 @@ muse-tiktok-shop-ops-skill/
 ├── SOP.md                     完整 SOP：每步目的/输入/动作/输出物/验收/坑
 ├── LICENSE                    MIT
 ├── .gitignore
+├── knowledge/captain/         船长电商课件（course.html）与运营知识库（README.md）
 ├── scripts/                   6 个纯标准库脚本（见上）
 │   ├── product_select.py      选品指令 + candidates.csv 模板
 │   ├── listing_builder.py     标题公式 + 五点描述 + 毛利测算 + 自查
